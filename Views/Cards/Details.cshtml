@@ -1,35 +1,29 @@
 ﻿@model PF_LAB3_BSIT31A1_Gerry_Vilda.Models.Card
 @{
     ViewData["Title"] = "Card Details";
-}
-@{
     Layout = "_Layout";
 }
 
+<h2>@Model.Name</h2>
 
-<h2>Card Details</h2>
+<div class="card-details" style="display:flex; background-color:#f5f5dc; padding:20px; border-radius:10px; gap:20px; align-items:flex-start;">
 
-<!-- TODO: Add Greed-Island card-style design (special borders/fonts). -->
-
-<div class="card mb-4">
-    @if (!string.IsNullOrEmpty(Model.ImagePath))
-    {
-        <img src="@Model.ImagePath" class="card-img-top" alt="@Model.Name"
-             style="max-height:350px;object-fit:cover" />
-    }
-    <div class="card-body">
-        <h3 class="card-title">@Model.Name</h3>
+    <div style="flex:1;">
         <p><strong>Rarity:</strong> @Model.Rarity</p>
-        <p><strong>Description:</strong> @Model.Description</p>
-        <p><strong>Created At:</strong> @Model.CreatedAt.ToLocalTime()</p>
-        @if (!string.IsNullOrEmpty(Model.CreatedById))
+        <p><strong>Description:</strong></p>
+        <p>@Model.Description</p>
+        <a asp-action="Index" class="btn btn-secondary mt-2">Back to List</a>
+    </div>
+
+  
+    <div style="flex:0 0 250px;">
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
         {
-            <p><strong>Created By:</strong> @Model.CreatedById</p>
+            <img src="@Model.ImagePath" alt="@Model.Name" class="img-thumbnail" style="width:100%;" />
+        }
+        else
+        {
+            <p><em>No image uploaded</em></p>
         }
     </div>
 </div>
-
-<!-- TODO: Provide easy links to edit or delete this card. -->
-<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
-<a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
-<a asp-action="Index" class="btn btn-secondary">Back to List</a>
