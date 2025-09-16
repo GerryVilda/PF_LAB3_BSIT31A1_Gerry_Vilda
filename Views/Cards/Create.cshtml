@@ -1,0 +1,51 @@
+﻿@model PF_LAB3_BSIT31A1_Gerry_Vilda.Models.Card
+@{
+    ViewData["Title"] = "Create Card";
+    Layout = "_Layout";
+}
+
+<div class="create-card-wrapper">
+    <div class="create-card-box">
+        <h2 class="text-center text-light mb-4">Create a Greed Island Card</h2>
+
+        <form asp-action="Create" enctype="multipart/form-data" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label text-light">Card Name</label>
+                <input asp-for="Name" class="form-control dark-input" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Rarity" class="form-label text-light">Rarity</label>
+                <select asp-for="Rarity" class="form-control dark-input"
+                        asp-items="Html.GetEnumSelectList<PF_LAB3_BSIT31A1_Gerry_Vilda.Models.Rarity>()"></select>
+                <span asp-validation-for="Rarity" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label text-light">Description</label>
+                <textarea asp-for="Description" rows="4" class="form-control dark-input"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-light">Character Image</label>
+                <input type="file" name="Image" class="form-control dark-input" />
+                <small class="form-text text-muted">Upload a PNG/JPG image.</small>
+            </div>
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-danger btn-lg card-btn">Create Card</button>
+                <a asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

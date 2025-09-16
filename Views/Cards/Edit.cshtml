@@ -1,0 +1,61 @@
+﻿@model PF_LAB3_BSIT31A1_Gerry_Vilda.Models.Card
+@{
+    ViewData["Title"] = "Edit Card";
+}
+@{
+    Layout = "_Layout";
+}
+
+
+<h2>Edit Card</h2>
+
+<!-- TODO: Style this page with Greed-Island theme colors/background -->
+
+<form asp-action="Edit" enctype="multipart/form-data" method="post">
+    @* Hidden ID so the controller knows which record to update *@
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Rarity"></label>
+        <select asp-for="Rarity" class="form-control"
+                asp-items="Html.GetEnumSelectList<PF_LAB3_BSIT31A1_Gerry_Vilda.Models.Rarity>()"></select>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label>Current Image</label><br />
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <img src="@Model.ImagePath" alt="Current image" class="img-thumbnail mb-2" style="max-width:250px;" />
+        }
+        else
+        {
+            <p><em>No image uploaded</em></p>
+        }
+    </div>
+
+    <div class="form-group">
+        <label>Upload New Image (optional)</label>
+        <input type="file" name="Image" class="form-control-file" />
+        <!-- TODO: If no new file is uploaded, keep the previous image path. -->
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Cancel</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

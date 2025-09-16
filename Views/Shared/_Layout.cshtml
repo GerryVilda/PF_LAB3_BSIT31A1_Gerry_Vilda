@@ -1,0 +1,65 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Greed Island Cards</title>
+
+    <!-- Bootstrap & site CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <!-- Hunter × Hunter–style font -->
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet" />
+
+    <style>
+        /* Only the header gets the Greed Island background image */
+        header.greed-header-bar {
+            background: url("/images/12345_header.jpg") center center/cover no-repeat;
+            padding: 3rem 0; /* taller to show more image */
+            text-align: center;
+        }
+
+        /* Title styling to mimic HxH vibe */
+        .greed-title {
+            font-family: 'Luckiest Guy', cursive;
+            color: #006400; /* vibrant green */
+            text-shadow: 2px 2px 4px #000; /* subtle glow */
+            margin-bottom: 0.5rem;
+        }
+
+        /* Navigation links over the image */
+        .greed-nav a {
+            color: #fff;
+            font-weight: bold;
+            margin: 0 0.75rem;
+            text-decoration: none;
+        }
+
+            .greed-nav a:hover {
+                text-decoration: underline;
+            }
+    </style>
+</head>
+<body>
+    <header class="greed-header-bar">
+        <div class="container">
+            <h1 class="greed-title display-5">Greed Island Cards</h1>
+            <nav class="greed-nav mt-2">
+                <a asp-controller="Cards" asp-action="Index">Home</a>
+                <a asp-controller="Cards" asp-action="Create">Create</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

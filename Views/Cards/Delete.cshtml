@@ -1,0 +1,36 @@
+﻿@model PF_LAB3_BSIT31A1_Gerry_Vilda.Models.Card
+@{
+    ViewData["Title"] = "Delete Card";
+}
+@{
+    Layout = "_Layout";
+}
+
+
+<h2>Delete Confirmation</h2>
+
+<!-- TODO: Apply warning theme or Greed-Island styling for dramatic effect -->
+
+<div class="alert alert-warning">
+    <strong>Are you sure you want to delete this card?</strong>
+</div>
+
+<div class="card mb-3">
+    @if (!string.IsNullOrEmpty(Model.ImagePath))
+    {
+        <img src="@Model.ImagePath" class="card-img-top" alt="@Model.Name"
+             style="max-height:300px;object-fit:cover" />
+    }
+    <div class="card-body">
+        <h4 class="card-title">@Model.Name</h4>
+        <p><strong>Rarity:</strong> @Model.Rarity</p>
+        <p><strong>Description:</strong> @Model.Description</p>
+    </div>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <!-- TODO: Provide a cancel button that simply returns to Index. -->
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
